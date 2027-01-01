@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>El Momento · Steakhouse & Brunch · Islamabad</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #ffffff;
+      color: #000000;
+      line-height: 1.4;
+      font-size: 16px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 480px;
+      width: 100%;
+      background: #ffffff;
+      padding: 0 20px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      background: linear-gradient(145deg, #faf7f2 0%, #ffffff 90%);
+      padding: 36px 0 28px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid #f0ebe3;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      color: #1a1a1a;
+      word-break: break-word;
+    }
+
+    .hero .tagline {
+      font-size: 16px;
+      color: #4a4a4a;
+      margin-bottom: 28px;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    /* ACCENT COLOR: warm steakhouse amber #C47B3C */
+    .btn {
+      display: inline-block;
+      background-color: #C47B3C;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      padding: 14px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      letter-spacing: 0.01em;
+      transition: background-color 0.2s ease;
+      border: none;
+      cursor: pointer;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .btn:hover {
+      background-color: #A8652E;
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366; /* standard WhatsApp green */
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1DAF5A;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: #C47B3C;
+      border: 1.5px solid #C47B3C;
+    }
+
+    .btn-outline:hover {
+      background-color: #fef7f0;
+    }
+
+    .btn-block {
+      width: 100%;
+      display: block;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+      color: #1a1a1a;
+    }
+
+    /* ---------- MENU GRID (2 columns) ---------- */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 14px;
+    }
+
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid #ece7e0;
+      padding-bottom: 10px;
+    }
+
+    .menu-item .name {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.25;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .menu-item .price {
+      font-size: 15px;
+      font-weight: 500;
+      color: #C47B3C;
+      align-self: flex-start;
+    }
+
+    /* ---------- HOURS LIST ---------- */
+    .hours-list {
+      list-style: none;
+      border-top: 1px solid #ece7e0;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #ece7e0;
+      font-size: 16px;
+    }
+
+    .hours-list .day {
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .hours-list .time {
+      color: #4a4a4a;
+      text-align: right;
+    }
+
+    .hours-note {
+      margin-top: 14px;
+      font-size: 15px;
+      color: #4a4a4a;
+      background: #faf7f2;
+      padding: 12px 16px;
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+
+    /* ---------- LOCATION ---------- */
+    .address-block {
+      font-size: 16px;
+      line-height: 1.55;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+      background: #faf7f2;
+      padding: 16px;
+      border-radius: 8px;
+      border-left: 4px solid #C47B3C;
+    }
+
+    .address-block strong {
+      font-weight: 600;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      margin-top: 16px;
+      padding-top: 24px;
+      border-top: 2px solid #ece7e0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .footer .phone {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+
+    .footer .phone:hover {
+      color: #C47B3C;
+    }
+
+    .footer .insta {
+      font-size: 15px;
+      color: #4a4a4a;
+      text-decoration: none;
+    }
+
+    .footer .insta:hover {
+      color: #C47B3C;
+    }
+
+    /* ---------- RESPONSIVE FINE-TUNE ---------- */
+    @media (max-width: 380px) {
+      .page {
+        padding: 0 16px 16px;
+      }
+      .hero h1 {
+        font-size: 28px;
+      }
+      .menu-grid {
+        gap: 12px 10px;
+      }
+      .menu-item .name {
+        font-size: 14px;
+      }
+      .btn {
+        padding: 13px 20px;
+        font-size: 17px;
+      }
+    }
+
+    /* ensure buttons full width on very small */
+    @media (max-width: 375px) {
+      .btn-block {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HERO -->
+    <div class="hero">
+      <h1>El Momento</h1>
+      <div class="tagline">Open-flame steaks & all-day brunch in Blue Area, Islamabad</div>
+      <a href="https://wa.me/923111100317" class="btn btn-whatsapp btn-block" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </div>
+
+    <!-- MENU SECTION -->
+    <section>
+      <h2>Menu highlights</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <span class="name">The Chef Special (280–300g)</span>
+          <span class="price">PKR 3,395</span>
+        </div>
+        <div class="menu-item">
+          <span class="name">Boeuf Grasa De Cordero</span>
+          <span class="price">PKR 2,999</span>
+        </div>
+        <div class="menu-item">
+          <span class="name">Surf n Turf Steak</span>
+          <span class="price">PKR 2,999</span>
+        </div>
+        <div class="menu-item">
+          <span class="name">Fire Mexican Steak</span>
+          <span class="price">PKR 2,995</span>
+        </div>
+        <div class="menu-item">
+          <span class="name">Boeuf Tiger Prawn</span>
+          <span class="price">PKR 2,995</span>
+        </div>
+        <div class="menu-item">
+          <span class="name">Striploin / Sirloin Steak</span>
+          <span class="price">PKR 14,595</span>
+        </div>
+        <div class="menu-item">
+          <span class="name">Imported Tomahawk Gold</span>
+          <span class="price">PKR 59,000</span>
+        </div>
+        <div class="menu-item">
+          <span class="name">Dynamite Prawns</span>
+          <span class="price">PKR 1,895</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOURS SECTION -->
+    <section>
+      <h2>Hours</h2>
+      <ul class="hours-list">
+        <li><span class="day">Monday</span><span class="time">12:00 PM – 12:00 AM</span></li>
+        <li><span class="day">Tuesday</span><span class="time">12:00 PM – 12:00 AM</span></li>
+        <li><span class="day">Wednesday</span><span class="time">12:00 PM – 12:00 AM</span></li>
+        <li><span class="day">Thursday</span><span class="time">12:00 PM – 12:00 AM</span></li>
+        <li><span class="day">Friday</span><span class="time">12:00 PM – 12:00 AM</span></li>
+        <li><span class="day">Saturday</span><span class="time">12:00 PM – 12:00 AM</span></li>
+        <li><span class="day">Sunday</span><span class="time">12:00 PM – 12:00 AM</span></li>
+      </ul>
+      <div class="hours-note">
+        <strong>The Morning Club by El Momento</strong> — breakfast daily 8:00 AM – 2:00 PM.<br>
+        Lunch deal: 50% off second entrée, 12:00 PM – 5:00 PM.
+      </div>
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section>
+      <h2>Location</h2>
+      <div class="address-block">
+        <strong>El Momento Islamabad</strong><br>
+        Ground Floor, Beverly Centre, Shop #06,<br>
+        1 Jinnah Avenue, F-6/1 Blue Area,<br>
+        Islamabad, Pakistan
+      </div>
+      <a href="https://www.google.com/maps/search/El+Momento+Beverly+Centre+Jinnah+Avenue+Blue+Area+Islamabad" class="btn btn-outline btn-block" target="_blank" rel="noopener">Get Directions</a>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <a href="tel:+923111100317" class="phone">+92 311 1100317</a>
+      <a href="https://wa.me/923111100317" class="btn btn-whatsapp btn-block" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <a href="https://instagram.com/elmomento.isb" class="insta" target="_blank" rel="noopener">@elmomento.isb</a>
+    </div>
+
+  </div>
+</body>
+</html>
